@@ -1,0 +1,33 @@
+# Liferay bundle and build output
+bundles/
+build/
+.gradle/
+.liferay/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Liferay activation keys and local secrets: NEVER commit them
+configs/**/activation-key*.xml
+configs/**/*.xml.key
+bundles/deploy/*.xml
+*.key
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
