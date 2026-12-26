@@ -8,19 +8,19 @@ Our goal is simple: a traveler can **check if a train is late**, **find a train,
 
 | Page | What it does |
 | :--- | :--- |
-| Home | Quick train search, quick delay check, service alerts, popular routes |
-| Book a train (5 steps) | Search and results, fare and passengers, seat selection, payment, confirmation with e-ticket |
+| Home | Quick train search, quick delay check, popular routes, how it works |
+| Book a train (6 steps) | Search, results, fare and passengers, seat selection, payment, confirmation with e-ticket |
 | Train status | Long and medium distance: type your train number and see the delay and where it is. Cercanías: choose a station or line and see the next trains with their delay |
 | Sign in | Sign in, create an account, forgot password |
-| My trips | Your tickets, upcoming and past, and cancellation |
-| Help and information | FAQ by topic with search, travel information, contact form |
+| My trips | Your tickets, upcoming and past |
+| Help and information | FAQ by topic (at least 12 questions) and travel information blocks |
 | Legal | Privacy, cookies, terms and accessibility statement |
 
 Few pages, no sub-menus. Every page must follow **WCAG 2.2 AA**.
 
 ## How it works
 
-- **Liferay DXP 2026.q3** (workspace in this repository): site, pages, fragments, Liferay Objects (`Booking`, `Passenger`, `SeatReservation`, `ContactMessage`), users and permissions.
+- **Liferay DXP 2026.q3** (workspace in this repository): site, pages, fragments, Liferay Objects (`Booking`, `Passenger`, `SeatReservation`), users and permissions.
 - **Renfe data service** (Node.js, folder `services/renfe-data`, port 3001): reads the public Renfe data, calculates delays and answers the web with JSON and CORS. It also simulates the payment gateway.
 - **Data attribution:** every page that shows Renfe data must show *"Origen de los datos: Renfe Operadora"*.
 
@@ -43,29 +43,48 @@ Few pages, no sub-menus. Every page must follow **WCAG 2.2 AA**.
 
 Each issue has an `owner:` label with the name of the person who does it. When the GitHub users are added, the issues are assigned to them.
 
-## Plan
+## Plan (14 days)
 
-Deadline: **Thursday 14 January 2027**. We plan to finish on **13 January** and keep the 14th as a safety day.
+The project must be finished in less than 15 days. We work from **Monday 28 December 2026 to Sunday 10 January 2027**. The days **11 to 14 January** are only safety days: no new features, only bug fixes and checks. The hard deadline is **Thursday 14 January 2027**.
 
 | Sprint | Dates | Goal |
 | :--- | :--- | :--- |
-| Sprint 1 | 28 Dec 2026 – 2 Jan 2027 | Foundations, design system, live train status by number, data model, home page |
-| Sprint 2 | 3 Jan – 9 Jan 2027 | Cercanías status, booking, seats, sign in, payment, tickets, help and legal pages |
-| Sprint 3 | 10 Jan – 13 Jan 2027 | Accessibility audit, end-to-end tests, documentation, demo and release `v1.0.0` |
+| Sprint 1 | 28 Dec to 1 Jan | Repository and Liferay workspace, design system, data service, live train status by number, data model, sign in |
+| Sprint 2 | 2 Jan to 6 Jan | Cercanías status, Home, search, fares and passengers, seats, payment, help page |
+| Sprint 3 | 7 Jan to 10 Jan | Confirmation and My trips, accessibility audit, tests, documentation, demo and release `v1.0.0` |
 
-Feature freeze: **Sunday 10 January, 20:00**. After that we only fix bugs.
+**Feature freeze: Friday 8 January, 20:00.** After that we only fix bugs. The delivery must be ready on **10 January**.
 
-Some days are holidays in Spain (31 Dec, 1 Jan, 6 Jan). If we are late, we cut in this order: English UI (not planned), seat-hold timer, calendar file, contact form, QR code in the ticket.
+Spanish holidays inside the plan: 1 January and 6 January.
+
+### What was cut to fit in 14 days
+
+The tasks below are closed as *not planned* and have the label `out-of-scope`. They can be reopened if the team has time left.
+
+- Audit of the Renfe website (T-02.3) and the stations with the same name (T-06.3)
+- Stops timeline of a train (T-05.2), filters and sorting of the results (T-08.3)
+- Separate seat messages task (T-11.4) and custom styling of the sign-in forms (T-12.2)
+- QR code, print styles and calendar file of the e-ticket (T-14.3, T-14.4)
+- Cancellation and trip detail in My trips (T-15.2, T-15.3)
+- Service alerts, SEO and Lighthouse on the Home page (T-16.3, T-16.4)
+- FAQ search (T-17.3)
+- Contact form, cookie banner, 404 and error pages (T-18.1, T-18.3, T-18.4)
+- NVDA walkthrough and visual accessibility checks (T-19.3, T-19.4)
+- Full data model diagram document (T-07.4)
+
+If we are late, we cut more in this order (proposal, the team confirms it in the first week): 1) the "Which ticket helper" on the Help page, 2) the "Assign for me" seat helper, 3) the line filter in Cercanías (keep the station search), 4) the "How it works" and popular routes sections of the Home page, 5) the screenshots of the user guide.
 
 ## How we work
 
 The backlog has three levels, linked as sub-issues:
 
 1. **Epic** `[EPIC-n]`: a big goal. One branch per epic.
-2. **User Story** `[US-nn]`: something a traveler can do. It has 4 tasks, one for each member.
+2. **User Story** `[US-nn]`: something a traveler can do. Most stories have one task for each member.
 3. **Task** `[T-nn.m]`: a small piece of work, explained step by step.
 
-Labels: `epic`, `user-story`, `task`, `area:*` (what kind of work), `sprint1` / `sprint2` / `sprint3`, `owner:*` (who does it).
+There are 7 epics, 21 user stories and 64 tasks in the plan (about 16 per person).
+
+Labels: `epic`, `user-story`, `task`, `area:*` (what kind of work), `sprint1` / `sprint2` / `sprint3`, `owner:*` (who does it), `out-of-scope` (cut from the 14-day plan).
 
 Git rules:
 
