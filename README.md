@@ -111,7 +111,8 @@ Reglas de Git:
 4. Si tienes clave de activación, copia el archivo XML en `bundles/deploy/`. **No se sube a Git.**
 5. Arranca Liferay:
    ```
-   .\bundles\tomcat\bin\catalina.bat run
+   cd bundles\tomcat\bin
+   .\catalina.bat run
    ```
    En Linux o macOS: `./bundles/tomcat/bin/catalina.sh run`
 6. Abre `http://localhost:8080`.
