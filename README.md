@@ -28,6 +28,8 @@ cd bundles\tomcat\bin
 
 Abre `http://localhost:8080`. Se apaga con `Ctrl + C`.
 
+Si el puerto 8080 u 8005 está ocupado, búscalo con `netstat -ano | findstr :8080` y cierra ese programa.
+
 En Linux o macOS: `./gradlew initBundle` y `./bundles/tomcat/bin/catalina.sh run`.
 
 ## Cómo trabajamos
