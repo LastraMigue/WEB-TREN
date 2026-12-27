@@ -1,130 +1,147 @@
 # WEB-TREN
 
-A website built on **Liferay DXP** that improves the current Renfe website. It is a project requested by **Minsait**.
+Una web hecha con **Liferay DXP** que mejora la web actual de Renfe. Es un proyecto que nos ha pedido **Minsait**.
 
-Our goal is simple: a traveler can **check if a train is late**, **find a train, choose a seat and buy a ticket** (with a simulated payment), and **find help** without getting lost in many pages. Everything must be easy to read, easy to use and accessible.
+El objetivo es sencillo: que el viajero pueda **ver si un tren va con retraso**, **buscar un tren, elegir asiento y comprar el billete** (con pago simulado) y **encontrar ayuda** sin perderse entre muchas páginas. Todo tiene que ser fácil de leer, fácil de usar y accesible.
 
-## What the website has
+## Qué tiene la web
 
-| Page | What it does |
+| Página | Qué hace |
 | :--- | :--- |
-| Home | Quick train search, quick delay check, popular routes, how it works |
-| Book a train (6 steps) | Search, results, fare and passengers, seat selection, payment, confirmation with e-ticket |
-| Train status | Long and medium distance: type your train number and see the delay and where it is. Cercanías: choose a station or line and see the next trains with their delay |
-| Sign in | Sign in, create an account, forgot password |
-| My trips | Your tickets, upcoming and past |
-| Help and information | FAQ by topic (at least 12 questions) and travel information blocks |
-| Legal | Privacy, cookies, terms and accessibility statement |
+| Inicio | Búsqueda rápida de tren, consulta rápida de retraso, rutas populares, cómo funciona |
+| Comprar billete (6 pasos) | Búsqueda, resultados, tarifa y pasajeros, asiento, pago, confirmación con billete electrónico |
+| Estado del tren | Larga y media distancia: escribes el número de tren y ves el retraso y por dónde va. Cercanías: eliges estación o línea y ves los próximos trenes con su retraso |
+| Iniciar sesión | Entrar, crear cuenta, contraseña olvidada |
+| Mis viajes | Tus billetes, próximos y pasados |
+| Ayuda e información | Preguntas frecuentes por temas (al menos 12) e información para viajar |
+| Legal | Privacidad, cookies, condiciones y declaración de accesibilidad |
 
-Few pages, no sub-menus. Every page must follow **WCAG 2.2 AA**.
+Pocas páginas y sin submenús. Todas deben cumplir **WCAG 2.2 AA**.
 
-## How it works
+## Cómo funciona
 
-- **Liferay DXP 2026.q3** (workspace in this repository): site, pages, fragments, Liferay Objects (`Booking`, `Passenger`, `SeatReservation`), users and permissions.
-- **Renfe data service** (Node.js, folder `services/renfe-data`, port 3001): reads the public Renfe data, calculates delays and answers the web with JSON and CORS. It also simulates the payment gateway.
-- **Data attribution:** every page that shows Renfe data must show *"Origen de los datos: Renfe Operadora"*.
+- **Liferay DXP 2026.q3** (workspace en este repositorio): sitio, páginas, fragmentos, Liferay Objects (`Booking`, `Passenger`, `SeatReservation`), usuarios y permisos.
+- **Servicio de datos de Renfe** (Node.js, carpeta `services/renfe-data`, puerto 3001): lee los datos públicos de Renfe, calcula los retrasos y responde a la web con JSON y CORS. También simula la pasarela de pago.
+- **Atribución de los datos:** toda página que muestre datos de Renfe debe poner *"Origen de los datos: Renfe Operadora"*.
 
-### Decisions already taken
+### Decisiones ya tomadas
 
-- Long and medium distance trains have a specific train, so we can check them by **train number** and we can **book a seat**.
-- Cercanías tickets are for a trip, not for a specific train. So Cercanías is **check only** (by station or line), no booking.
-- Renfe has **no public API to sell tickets**. Fares, seats and payment are a **simulation in demo mode**. Nobody types a real card, ever. Use the test cards from the payment story.
-- The website language is **Spanish**. The issues and the technical docs are in English.
-- To buy a ticket you must be signed in (so "My trips" works).
+- En larga y media distancia cada tren es concreto, así que se consulta por **número de tren** y se puede **reservar asiento**.
+- Los billetes de Cercanías son para un trayecto, no para un tren concreto. Por eso Cercanías es **solo consulta**, sin compra.
+- Renfe **no tiene API pública para vender billetes**. Tarifas, asientos y pago son una **simulación en modo demo**. Nadie escribe nunca una tarjeta real.
+- La web está en **español**. Las issues y la documentación técnica, en inglés.
+- Para comprar hay que iniciar sesión (así funciona "Mis viajes").
 
-## Team
+## Equipo
 
-| Member | Proposed role | GitHub |
+| Miembro | Rol propuesto | GitHub |
 | :--- | :--- | :--- |
-| Miguel Ángel Lastra (Migue) | Lead developer, version control, Scrum Master, release manager | `LastraMigue` |
-| Miguel | UX/UI designer and front-end developer | to be added |
-| Baku | Core developer | to be added |
-| Juanma | Core developer | to be added |
+| Miguel Ángel Lastra (Migue) | Desarrollador principal, control de versiones, Scrum Master, responsable de releases | `LastraMigue` |
+| Miguel | Diseño UX/UI y front-end | pendiente |
+| Baku | Desarrollador | pendiente |
+| Juanma | Desarrollador | pendiente |
 
-Each issue has an `owner:` label with the name of the person who does it. When the GitHub users are added, the issues are assigned to them.
+Cada issue tiene una etiqueta `owner:` con quién la hace. Cuando estén los usuarios de GitHub, se les asignan.
 
-## Plan (14 days)
+## Plan (14 días)
 
-The project must be finished in less than 15 days. We work from **Monday 28 December 2026 to Sunday 10 January 2027**. The days **11 to 14 January** are only safety days: no new features, only bug fixes and checks. The hard deadline is **Thursday 14 January 2027**.
+Trabajamos del **lunes 28 de diciembre de 2026 al domingo 10 de enero de 2027**. Del **11 al 14 de enero** son días de margen: solo corrección de errores y comprobaciones. La fecha límite es el **jueves 14 de enero de 2027**.
 
-| Sprint | Dates | Goal |
+| Sprint | Fechas | Objetivo |
 | :--- | :--- | :--- |
-| Sprint 1 | 28 Dec to 1 Jan | Repository and Liferay workspace, design system, data service, live train status by number, data model, sign in |
-| Sprint 2 | 2 Jan to 6 Jan | Cercanías status, Home, search, fares and passengers, seats, payment, help page |
-| Sprint 3 | 7 Jan to 10 Jan | Confirmation and My trips, accessibility audit, tests, documentation, demo and release `v1.0.0` |
+| Sprint 1 | 28 dic - 1 ene | Repositorio y workspace, sistema de diseño, servicio de datos, estado del tren por número, modelo de datos, inicio de sesión |
+| Sprint 2 | 2 - 6 ene | Estado de Cercanías, Inicio, búsqueda, tarifas y pasajeros, asientos, pago, ayuda |
+| Sprint 3 | 7 - 10 ene | Confirmación y Mis viajes, auditoría de accesibilidad, pruebas, documentación, demo y release `v1.0.0` |
 
-**Feature freeze: Friday 8 January, 20:00.** After that we only fix bugs. The delivery must be ready on **10 January**.
+**Congelación de funcionalidades: viernes 8 de enero a las 20:00.** Después solo se corrigen errores. La entrega debe estar lista el **10 de enero**.
 
-Spanish holidays inside the plan: 1 January and 6 January.
+Festivos dentro del plan: 1 y 6 de enero.
 
-### What was cut to fit in 14 days
+### Qué se ha recortado para llegar en 14 días
 
-The tasks below are closed as *not planned* and have the label `out-of-scope`. They can be reopened if the team has time left.
+Estas tareas están cerradas como *not planned* con la etiqueta `out-of-scope`. Se pueden reabrir si sobra tiempo.
 
-- Audit of the Renfe website (T-02.3) and the stations with the same name (T-06.3)
-- Stops timeline of a train (T-05.2), filters and sorting of the results (T-08.3)
-- Separate seat messages task (T-11.4) and custom styling of the sign-in forms (T-12.2)
-- QR code, print styles and calendar file of the e-ticket (T-14.3, T-14.4)
-- Cancellation and trip detail in My trips (T-15.2, T-15.3)
-- Service alerts, SEO and Lighthouse on the Home page (T-16.3, T-16.4)
-- FAQ search (T-17.3)
-- Contact form, cookie banner, 404 and error pages (T-18.1, T-18.3, T-18.4)
-- NVDA walkthrough and visual accessibility checks (T-19.3, T-19.4)
-- Full data model diagram document (T-07.4)
+- Auditoría de la web de Renfe (T-02.3) y estaciones con el mismo nombre (T-06.3)
+- Línea de paradas de un tren (T-05.2), filtros y orden de resultados (T-08.3)
+- Tarea aparte de mensajes de asientos (T-11.4) y estilos propios del inicio de sesión (T-12.2)
+- QR, estilos de impresión y archivo de calendario del billete (T-14.3, T-14.4)
+- Cancelación y detalle del viaje en Mis viajes (T-15.2, T-15.3)
+- Avisos del servicio, SEO y Lighthouse en Inicio (T-16.3, T-16.4)
+- Buscador de preguntas frecuentes (T-17.3)
+- Formulario de contacto, aviso de cookies, páginas 404 y de error (T-18.1, T-18.3, T-18.4)
+- Recorrido con NVDA y comprobaciones visuales de accesibilidad (T-19.3, T-19.4)
+- Documento con el diagrama completo del modelo de datos (T-07.4)
 
-If we are late, we cut more in this order (proposal, the team confirms it in the first week): 1) the "Which ticket helper" on the Help page, 2) the "Assign for me" seat helper, 3) the line filter in Cercanías (keep the station search), 4) the "How it works" and popular routes sections of the Home page, 5) the screenshots of the user guide.
+Si vamos tarde, se recorta en este orden (propuesta, el equipo la confirma la primera semana): 1) el asistente "Qué billete elegir" de Ayuda, 2) el "Asígnamelo tú" de asientos, 3) el filtro por línea en Cercanías (se mantiene la búsqueda por estación), 4) "Cómo funciona" y rutas populares de Inicio, 5) las capturas de la guía de usuario.
 
-## How we work
+## Cómo trabajamos
 
-The backlog has three levels, linked as sub-issues:
+El backlog tiene tres niveles, enlazados como sub-issues:
 
-1. **Epic** `[EPIC-n]`: a big goal. One branch per epic.
-2. **User Story** `[US-nn]`: something a traveler can do. Most stories have one task for each member.
-3. **Task** `[T-nn.m]`: a small piece of work, explained step by step.
+1. **Épica** `[EPIC-n]`: un objetivo grande. Una rama por épica.
+2. **Historia de usuario** `[US-nn]`: algo que puede hacer el viajero. La mayoría tiene una tarea por miembro.
+3. **Tarea** `[T-nn.m]`: un trabajo pequeño, explicado paso a paso.
 
-There are 7 epics, 21 user stories and 64 tasks in the plan (about 16 per person).
+El plan tiene 7 épicas, 21 historias y 64 tareas (unas 16 por persona).
 
-Labels: `epic`, `user-story`, `task`, `area:*` (what kind of work), `sprint1` / `sprint2` / `sprint3`, `owner:*` (who does it), `out-of-scope` (cut from the 14-day plan).
+Etiquetas: `epic`, `user-story`, `task`, `area:*`, `sprint1` / `sprint2` / `sprint3`, `owner:*`, `out-of-scope`.
 
-Git rules:
+Reglas de Git:
 
-- `main` has only finished releases. `develop` is where we join the work. Nobody commits directly to them.
-- One branch per epic: `feature/epic-1-foundations`, `feature/epic-2-train-status`, and so on. The whole team commits to the epic branch.
-- Commit messages: `feat: add the status badge (#42)`. Use `feat`, `fix`, `docs`, `style`, `refactor`, `test` or `chore`, and the issue number.
-- Everything reaches `develop` through a Pull Request approved by a teammate.
-- Pull before you start. Push small commits often.
+- En `main` solo hay versiones terminadas. En `develop` se junta el trabajo. Nadie hace commit directo en ellas.
+- Una rama por épica: `feature/epic-1-foundations`, `feature/epic-2-train-status`, etc. Todo el equipo hace commit en ella.
+- Mensajes de commit: `feat: add the status badge (#42)`. Usa `feat`, `fix`, `docs`, `style`, `refactor`, `test` o `chore` y el número de la issue.
+- Todo llega a `develop` mediante un Pull Request aprobado por un compañero.
+- Haz pull antes de empezar. Sube commits pequeños y a menudo.
 
-## Getting started
+## Cómo arrancar el proyecto
 
-1. Install Git, JDK 21, Blade CLI and Node.js 18 or newer (the same tools as in the Liferay course).
-2. Clone the repository:
+1. Instala Git, JDK 21 y Node.js 18 o superior (Blade CLI es opcional).
+2. Clona el repositorio:
    ```
    git clone https://github.com/LastraMigue/WEB-TREN.git
    cd WEB-TREN
    git checkout develop
    ```
-3. The Liferay workspace and the setup guide are added in issue **T-01.2**. After that, this README will have the exact commands to start Liferay.
+3. Descarga Liferay (tarda bastante la primera vez). En Windows:
+   ```
+   .\gradlew.bat initBundle
+   ```
+   En Linux o macOS: `./gradlew initBundle`
+4. Si tienes clave de activación, copia el archivo XML en `bundles/deploy/`. **No se sube a Git.**
+5. Arranca Liferay:
+   ```
+   .\bundles\tomcat\bin\catalina.bat run
+   ```
+   En Linux o macOS: `./bundles/tomcat/bin/catalina.sh run`
+6. Abre `http://localhost:8080`.
 
-## Rules that protect us
+Si el puerto 8080 u 8005 está ocupado, cierra el otro Liferay o servidor que lo esté usando.
 
-- **Never commit** a Liferay activation key, a password, a token or a client secret. The `.gitignore` already blocks the usual places.
-- **Never type a real card number.** The payment is a demo.
-- Do not copy text from the Renfe website. Read it, understand it and write it again in your own words, and keep the link to the source.
+## Qué se comparte por Git y qué no
 
-## Repository layout (target)
+Git solo comparte archivos. Lo que se crea desde la interfaz de Liferay (páginas, contenidos, Objects) se guarda en la base de datos de cada uno. Hay que **exportarlo a `liferay-exports/`** y subirlo para que los demás lo importen.
+
+## Reglas que nos protegen
+
+- **Nunca subas** una clave de activación, contraseña, token o secreto.
+- **Nunca escribas una tarjeta real.** El pago es una demo.
+- No copies textos de la web de Renfe. Léelos, entiéndelos, escríbelos con tus palabras y guarda el enlace a la fuente.
+
+## Estructura del repositorio (objetivo)
 
 ```
 WEB-TREN/
   README.md
-  docs/                  plans, wireframes, architecture, user guide, reports
-  services/renfe-data/   Node service: Renfe data and payment simulator (port 3001)
-  client-extensions/     theme CSS and global JS for Liferay
-  liferay-exports/       fragments, objects, pages and content exported from Liferay
-  configs/ modules/ themes/ gradle...   Liferay workspace
+  docs/                  planes, wireframes, arquitectura, guía de usuario, informes
+  services/renfe-data/   servicio Node: datos de Renfe y pago simulado (puerto 3001)
+  client-extensions/     CSS del tema y JS global
+  liferay-exports/       fragmentos, objects, páginas y contenidos exportados
+  configs/ modules/ themes/ gradle...   workspace de Liferay
 ```
 
-## Questions for Minsait
+## Preguntas para Minsait
 
-- Can we use the unofficial JSON file that the public Renfe train viewer loads for long distance trains?
-- Which license key do we use for the real project (Free Tier or a developer key)?
-- Is a simulated payment enough, since Renfe has no public sales API?
+- ¿Podemos usar el JSON no oficial que carga el visor público de trenes de larga distancia de Renfe?
+- ¿Qué clave de licencia usamos en el proyecto real (Free Tier o de desarrollador)?
+- ¿Vale un pago simulado, ya que Renfe no tiene API pública de venta?
