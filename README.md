@@ -35,10 +35,10 @@ En Linux o macOS: `./gradlew initBundle` y `./bundles/tomcat/bin/catalina.sh run
 ## Cómo trabajamos
 
 1. Elige tu tarea en las issues (etiqueta `owner:` con tu nombre).
-2. Ponte en la rama de la épica (por ejemplo `feature/epic-1-foundations`) y haz `git pull`. Si la rama no existe, créala desde `develop`.
+2. Ponte en la rama de la epic (por ejemplo `feature/epic-1-foundations`) y haz `git pull`. Si la rama no existe, créala desde `develop`.
 3. Haz commits pequeños con el número de la issue: `feat: añade el buscador (#42)`.
 4. Sube los cambios con `git push`.
-5. Al terminar la épica, abre un Pull Request a `develop`. Lo aprueba un compañero.
+5. Al terminar la epic, abre un Pull Request a `develop`. Lo aprueba un compañero.
 
 Nadie hace commit directo en `main` ni en `develop`.
 
